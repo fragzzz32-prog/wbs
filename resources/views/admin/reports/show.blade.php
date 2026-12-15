@@ -176,6 +176,39 @@
         </div>
     </div>
 
+    <!-- Riwayat Perubahan Status -->
+    <div class="mb-6">
+        <h2 class="text-base font-normal text-slate-700 mb-2">Riwayat Perubahan Status</h2>
+        <div class="bg-white border border-slate-200 rounded overflow-x-auto">
+            <table class="w-full text-xs text-left">
+                <thead class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                    <tr>
+                        <th class="py-2 px-3">Waktu</th>
+                        <th class="py-2 px-3">Diubah Oleh</th>
+                        <th class="py-2 px-3">Role</th>
+                        <th class="py-2 px-3">Status</th>
+                        <th class="py-2 px-3">Catatan</th>
+                    </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-200">
+                    @forelse ($report->histories as $h)
+                        <tr>
+                            <td class="py-2 px-3">{{ $h->created_at?->format('d-m-Y H:i') }}</td>
+                            <td class="py-2 px-3 font-medium">{{ $h->user?->name ?? 'Pelapor' }}</td>
+                            <td class="py-2 px-3">{{ $h->actor_role }}</td>
+                            <td class="py-2 px-3 uppercase font-semibold">{{ $h->status }}</td>
+                            <td class="py-2 px-3">{{ $h->catatan ?: '-' }}</td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="py-4 px-3 text-slate-500">Belum ada riwayat perubahan status.</td>
+                        </tr>
+                    @endforelse
+                </tbody>
+            </table>
+        </div>
+    </div>
+
     <!-- Tombol Ubah Status -->
     <div>
         <button type="button"
@@ -198,22 +231,17 @@
                     <div class="grid grid-cols-3 items-center gap-3">
                         <label class="text-slate-700">Status Laporan :</label>
                         <div class="col-span-2">
-                            <select name="status" class="px-3 py-1.5 border border-slate-300 rounded text-sm bg-white">
-                                @if (auth()->user()->isInspektur())
-                                    <option value="Diterima" {{ $report->status === 'Diterima' ? 'selected' : '' }}>Diterima</option>
-                                    <option value="Ditolak" {{ $report->status === 'Ditolak' ? 'selected' : '' }}>Ditolak</option>
-                                @else
-                                    @foreach (['Terkirim', 'Diperiksa', 'Diterima', 'Ditolak'] as $st)
-                                        <option value="{{ $st }}" {{ $report->status === $st ? 'selected' : '' }}>{{ $st }}</option>
-                                    @endforeach
-                                @endif
+                            <select name="status" required class="px-3 py-1.5 border border-slate-300 rounded text-sm bg-white">
+                                @foreach (['diperiksa' => 'Diperiksa', 'diterima' => 'Diterima', 'ditolak' => 'Ditolak'] as $val => $label)
+                                    <option value="{{ $val }}" {{ strtolower($report->status) === $val ? 'selected' : '' }}>{{ $label }}</option>
+                                @endforeach
                             </select>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 items-start gap-3">
-                        <label class="text-slate-700 pt-1">Catatan :</label>
+                        <label class="text-slate-700 pt-1">Catatan * :</label>
                         <div class="col-span-2">
-                            <textarea name="note" rows="4" class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-[#005596]">{{ $report->latest_note }}</textarea>
+                            <textarea name="note" rows="4" required placeholder="Wajib diisi..." class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-[#005596]">{{ $report->inspektur_note ?: $report->admin_note }}</textarea>
                         </div>
                     </div>
                 </div>

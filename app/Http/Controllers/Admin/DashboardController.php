@@ -11,12 +11,7 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $user = Auth::user();
         $query = Report::query();
-
-        if ($user->isInspektur()) {
-            $query->where('current_stage', 'inspektur');
-        }
 
         $stats = [
             'total' => (clone $query)->count(),

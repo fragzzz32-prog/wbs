@@ -16,12 +16,7 @@ class ReportController extends Controller
 {
     public function index(Request $request)
     {
-        $user = Auth::user();
         $query = Report::with(['topic', 'opd'])->latest();
-
-        if ($user->isInspektur()) {
-            $query->where('current_stage', 'inspektur');
-        }
 
         if ($request->filled('start_date')) {
             $query->whereDate('created_at', '>=', $request->start_date);
@@ -53,11 +48,6 @@ class ReportController extends Controller
 
     public function show(Report $report)
     {
-        $user = Auth::user();
-        if ($user->isInspektur() && $report->current_stage !== 'inspektur') {
-            abort(403, 'Anda tidak memiliki akses ke laporan ini.');
-        }
-
         $report->load(['topic', 'opd', 'parties', 'attachments', 'histories.user']);
 
         return view('admin.reports.show', compact('report'));
@@ -67,13 +57,13 @@ class ReportController extends Controller
     {
         $user = Auth::user();
 
-        $allowedStatuses = $user->isInspektur()
-            ? ['Diterima', 'Ditolak']
-            : ['Terkirim', 'Diperiksa', 'Diterima', 'Ditolak'];
+        $allowedStatuses = ['Diperiksa', 'Diterima', 'Ditolak', 'diperiksa', 'diterima', 'ditolak'];
 
         $validated = $request->validate([
             'status' => 'required|in:' . implode(',', $allowedStatuses),
-            'note' => 'nullable|string|max:1000',
+            'note' => 'required|string|max:1000',
+        ], [
+            'note.required' => 'Catatan wajib diisi setiap kali mengubah status laporan.',
         ]);
 
         $newStatus = strtolower($validated['status']);
@@ -151,12 +141,7 @@ class ReportController extends Controller
 
     public function export(Request $request)
     {
-        $user = Auth::user();
         $query = Report::with(['topic', 'opd'])->latest();
-
-        if ($user->isInspektur()) {
-            $query->where('current_stage', 'inspektur');
-        }
         if ($request->filled('start_date')) {
             $query->whereDate('created_at', '>=', $request->start_date);
         }

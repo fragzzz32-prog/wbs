@@ -154,23 +154,17 @@
                     <div class="grid grid-cols-3 items-center gap-3">
                         <label class="text-slate-700">Status Laporan :</label>
                         <div class="col-span-2">
-                            <select name="status" id="modalStatusSelect" class="px-3 py-1.5 border border-slate-300 rounded text-sm bg-white">
-                                @if (auth()->user()->isInspektur())
-                                    <option value="Diterima">Diterima</option>
-                                    <option value="Ditolak">Ditolak</option>
-                                @else
-                                    <option value="Terkirim">Terkirim</option>
-                                    <option value="Diperiksa">Diperiksa</option>
-                                    <option value="Diterima">Diterima</option>
-                                    <option value="Ditolak">Ditolak</option>
-                                @endif
+                            <select name="status" id="modalStatusSelect" required class="px-3 py-1.5 border border-slate-300 rounded text-sm bg-white">
+                                <option value="diperiksa">Diperiksa</option>
+                                <option value="diterima">Diterima</option>
+                                <option value="ditolak">Ditolak</option>
                             </select>
                         </div>
                     </div>
                     <div class="grid grid-cols-3 items-start gap-3">
-                        <label class="text-slate-700 pt-1">Catatan :</label>
+                        <label class="text-slate-700 pt-1">Catatan * :</label>
                         <div class="col-span-2">
-                            <textarea name="note" id="modalNoteInput" rows="4"
+                            <textarea name="note" id="modalNoteInput" rows="4" required placeholder="Wajib diisi..."
                                 class="w-full px-3 py-2 border border-slate-300 rounded text-sm focus:outline-none focus:ring-1 focus:ring-[#005596]"></textarea>
                         </div>
                     </div>

@@ -151,7 +151,7 @@ INSERT INTO `reports` (`id`, `ticket_code`, `topic_id`, `opd_id`, `tanggal_kejad
 	(5, 'WBS-2026-55AC19F3', 1, 7, '2026-12-12', 'Dugaan penggelembungan harga (mark-up) pengadaan perangkat TIK penunjang laboratorium komputer sekolah yang tidak sesuai spesifikasi kontrak.', 45000000.00, '-', 'Fajar Nugraha', 'Jl. Cibiru Hilir No. 19, Kota Bandung', '082115678923', 'fajar.nugraha@example.com', 1, 'diperiksa', 'admin', 1, '2026-12-14 17:36:30', 'sedang dalam pemeriksaan', NULL, NULL, NULL, '103.28.114.88', '2026-12-13 13:15:00', '2026-12-14 17:36:30'),
 	(8, 'WBS-2026-3A0BC4A1', 9, 4, '2026-12-15', 'adfasfasdfasdfasdf', 123213.00, 'dsfsdfsdfsdfsdfs', 'adsfasdfasdfadfaf', 'adsfadfadfadf', '123123123123', 'okiwijaya2@gmail.com', 1, 'terkirim', 'admin', NULL, NULL, NULL, NULL, NULL, NULL, '127.0.0.1', '2026-12-14 18:01:15', '2026-12-14 18:01:15'),
 	(9, 'WBS-2026-F75E885F', 10, 9, '2026-12-10', 'Kronologi Kejadian 4W+1H', 12312123.00, 'adfafadsf', 'adsfasdfasdfadfaf', 'Jalan Babakan Ciamis', '123123123132', 'okiwijaya2@gmail.com', 1, 'terkirim', 'admin', NULL, NULL, NULL, NULL, NULL, NULL, '127.0.0.1', '2026-12-14 19:01:36', '2026-12-14 19:01:36'),
-	(10, 'WBS-2026-CE51F73C', 11, 10, '2026-12-18', 'adfadfasdfasdfasdfasdfa', 12312312.00, '123123123', 'asdfafdasdfa', 'adfasdfasdf', '1231231231', 'okiwijaya2@gmail.com', 1, 'diperiksa', 'admin', 1, '2026-12-14 19:15:37', NULL, NULL, NULL, NULL, '127.0.0.1', '2026-12-14 19:10:52', '2026-12-14 19:15:37');
+	(10, 'WBS-2026-CE51F73C', 11, 10, '2026-12-18', 'adfadfasdfasdfasdfasdfa', 12312312.00, '123123123', 'asdfafdasdfa', 'adfasdfasdf', '1231231231', 'okiwijaya2@gmail.com', 1, 'diterima', 'selesai', 1, '2026-12-14 19:34:57', NULL, 4, '2026-12-14 19:36:45', NULL, '127.0.0.1', '2026-12-14 19:10:52', '2026-12-14 19:36:45');
 
 -- Dumping structure for table wbs_kota_bandung.report_attachments
 CREATE TABLE IF NOT EXISTS `report_attachments` (
@@ -191,7 +191,7 @@ CREATE TABLE IF NOT EXISTS `report_histories` (
   PRIMARY KEY (`id`),
   KEY `report_histories_report_id_foreign` (`report_id`),
   CONSTRAINT `report_histories_report_id_foreign` FOREIGN KEY (`report_id`) REFERENCES `reports` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=17 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=19 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- Dumping data for table wbs_kota_bandung.report_histories: ~14 rows (approximately)
 INSERT INTO `report_histories` (`id`, `report_id`, `actor_id`, `actor_role`, `status`, `stage`, `catatan`, `created_at`) VALUES
@@ -208,7 +208,9 @@ INSERT INTO `report_histories` (`id`, `report_id`, `actor_id`, `actor_role`, `st
 	(13, 8, NULL, 'Pelapor', 'terkirim', 'admin', 'Laporan berhasil dikirim oleh pelapor.', '2026-12-14 18:01:15'),
 	(14, 9, NULL, 'Pelapor', 'terkirim', 'admin', 'Laporan berhasil dikirim oleh pelapor.', '2026-12-14 19:01:37'),
 	(15, 10, NULL, 'Pelapor', 'terkirim', 'admin', 'Laporan berhasil dikirim oleh pelapor.', '2026-12-14 19:10:52'),
-	(16, 10, 1, 'Superadmin', 'diperiksa', 'admin', 'Status diperbarui menjadi diperiksa', '2026-12-14 19:15:37');
+	(16, 10, 1, 'Superadmin', 'diperiksa', 'admin', 'Status diperbarui menjadi diperiksa', '2026-12-14 19:15:37'),
+	(17, 10, 1, 'Superadmin', 'diterima', 'inspektur', 'Status diperbarui menjadi diterima', '2026-12-14 19:34:59'),
+	(18, 10, 4, 'Inspektur', 'diterima', 'selesai', 'Status diperbarui menjadi diterima', '2026-12-14 19:36:45');
 
 -- Dumping structure for table wbs_kota_bandung.report_parties
 CREATE TABLE IF NOT EXISTS `report_parties` (
